@@ -8,7 +8,7 @@ Audience: lab participants learning GCP. Optimise every project for **teachabili
 
 ## Layout
 
-- `projects/NN-short-name/` — one self-contained demo per folder, numbered in lab order (`01-gemini-basics`, `02-rag-search`, …).
+- `projects/challenge-N-short-name/` — one self-contained challenge per folder, numbered in lab order (`challenge-1-workflows`, `challenge-2-…`).
 - Root holds only shared docs and config. Cross-project code stays duplicated rather than shared, so each project runs on its own.
 
 ## Each project contains
@@ -30,7 +30,7 @@ Audience: lab participants learning GCP. Optimise every project for **teachabili
 
 ## Adding a new project
 
-1. Create `projects/NN-short-name/` with the next number.
+1. Create `projects/challenge-N-short-name/` with the next challenge number.
 2. `uv init` inside it and add dependencies with `uv add`.
 3. Write the README sections listed above and a `.env.example`.
 4. Run it end to end against GCP; it's done when the README's run command produces the documented output from a fresh clone.

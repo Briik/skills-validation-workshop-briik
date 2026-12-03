@@ -21,14 +21,32 @@ from typing import Literal
 from dotenv import load_dotenv
 from google.adk import Agent, Context, Event, Workflow
 from google.adk.events import RequestInput
+from google.adk.models import Gemini
 from google.adk.tools import google_search
+from google.genai import types
 from pydantic import BaseModel, Field
 
 # Load .env from the project folder so the model name is available at import time.
 load_dotenv(os.path.join(os.path.dirname(__file__), "..", ".env"))
 
-MODEL = os.getenv("GEMINI_MODEL", "gemini-3.8-flash")
 MAX_REVISIONS = 3  # How many times the user may ask the refiner to try again.
+
+# Retry Gemini calls that fail with 429 RESOURCE_EXHAUSTED (quota / rate limit).
+# Exponential backoff: 10ms, 20ms, 40ms ... capped at 1s, for at most 10 retries.
+RETRY_ON_RATE_LIMIT = types.HttpRetryOptions(
+    attempts=11,  # the original call + 10 retries
+    initial_delay=0.01,  # seconds: first wait is 10ms
+    exp_base=2,  # double the wait after each failed attempt
+    max_delay=1.0,  # never wait more than 1s between attempts
+    jitter=0,  # no random extra delay, so the waits stay within the bounds above
+    http_status_codes=[429],  # retry only RESOURCE_EXHAUSTED
+)
+
+# One model object shared by every agent, so they all get the same retry policy.
+MODEL = Gemini(
+    model=os.getenv("GEMINI_MODEL", "gemini-3.8-flash"),
+    retry_options=RETRY_ON_RATE_LIMIT,
+)
 
 
 # ---------------------------------------------------------------------------

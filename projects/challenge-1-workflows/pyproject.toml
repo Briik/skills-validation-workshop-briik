@@ -1,5 +1,5 @@
 [project]
-name = "multi-agent-workflow"
+name = "challenge-1-workflows"
 version = "0.1.0"
 requires-python = ">=3.13"
 dependencies = [

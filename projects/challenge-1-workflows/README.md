@@ -1,4 +1,4 @@
-# 01 · Multi-Agent Workflow: Cloud Architecture Advisor
+# Challenge 1 · Workflows: Cloud Architecture Advisor
 
 A multi-agent system built with **Google ADK 2.x graph workflows** on **Gemini in Vertex AI**. You describe what you want to run on Google Cloud. A team of specialised agents then researches it with Google Search, validates the findings, writes a recommendation, and asks you whether it's adequate.
 
@@ -25,6 +25,8 @@ flowchart LR
     review -- DONE --> finish
 ```
 
+**Rate-limit retries:** every agent shares one `Gemini` model object configured with `RETRY_ON_RATE_LIMIT`, a `google.genai` `HttpRetryOptions`. When Vertex AI returns `429 RESOURCE_EXHAUSTED`, the call is retried up to 10 times. The wait starts at 10 ms, doubles each time and is capped at 1 s: 10, 20, 40, 80, 160, 320 and 640 ms, then 1 s for each remaining retry. Only 429 errors are retried.
+
 **Session state keys:** `request` (classification), `research`, `validation`, `draft`, `user_feedback`, `revision_count`.
 
 ## GCP services used
@@ -37,7 +39,7 @@ flowchart LR
 ```bash
 gcloud services enable aiplatform.googleapis.com
 gcloud auth application-default login
-cd projects/01-multi-agent-workflow
+cd projects/challenge-1-workflows
 cp .env.example .env   # then set GOOGLE_CLOUD_PROJECT
 uv sync
 ```
@@ -85,6 +87,29 @@ request / revision_count / user_feedback / research / validation / draft
 
 Try the other routes too: `"What is the max request timeout for Cloud Run?"` (QUICK) and `"What's the weather in Paris?"` (OFF_TOPIC).
 
+## Deploy to Cloud Run
+
+[`deploy.sh`](deploy.sh) uses only Google CLIs. It does four things:
+
+1. `gcloud` enables the Cloud Run, Cloud Build, Artifact Registry and Vertex AI APIs.
+2. It creates a dedicated runtime service account, `cloud-architect-sa`, with only `roles/aiplatform.user`.
+3. `adk deploy cloud_run --with_ui` builds the container and runs `gcloud run deploy`.
+4. It prints the service URL.
+
+```bash
+./deploy.sh
+```
+
+Open the printed URL and pick `cloud_architect`. The ADK Web UI is served at `/dev-ui/`. Deploying takes about 5 minutes. Override the defaults with environment variables: `REGION` (default `us-central1`), `SERVICE_NAME` (default `cloud-architect`), `SA_NAME`.
+
+Deployment choices worth discussing in class:
+
+- **The model location is separate from the Cloud Run region.** The service runs in `us-central1` but calls Gemini on `global`, which is set with `--env GOOGLE_CLOUD_LOCATION=global`.
+- **`--max-instances=1`.** Sessions live in memory, so every request must reach the same instance, or the human-review step loses its session. For production, use `--session_service_uri` with a database or Agent Engine sessions.
+- **`--allow-unauthenticated`.** The URL is public, so anyone who has it can spend your Gemini and Search quota. Run `./teardown.sh` when you're done.
+
+Billable: Cloud Run (scales to zero), Cloud Build minutes, Artifact Registry storage, and Gemini and Search usage.
+
 ## Things to try
 
 - Add a fourth category (for example `COST_REVIEW`) with its own specialist agent and a route.
@@ -93,4 +118,10 @@ Try the other routes too: `"What is the max request timeout for Cloud Run?"` (QU
 
 ## Cleanup
 
-Nothing is provisioned. Sessions are kept in memory and disappear when the process stops. Optionally run `rm .env` and revoke local credentials with `gcloud auth application-default revoke`.
+Running locally provisions nothing, and sessions disappear when the process stops.
+
+If you ran `deploy.sh`, remove the Cloud Run service, the service account and this service's container images:
+
+```bash
+./teardown.sh
+```
