@@ -28,3 +28,6 @@ credentials*.json
 .DS_Store
 .idea/
 .vscode/
+
+# ADK local session/artifact storage (adk web / adk run)
+.adk/

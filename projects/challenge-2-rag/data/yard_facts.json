@@ -1,0 +1,1431 @@
+{
+  "survey_date": "November 2, 2026",
+  "conditions": "0.6 in of rain in the previous 24 hours; leaves are wet. Wet weights are the current weights.",
+  "wind": "The prevailing wind is from the north-west. It drifts oak leaves toward the south-east, so depth tapers off slowly south and east of the Red Oak (rows D-E, columns 4-6) and the west edge (column 1) stays nearly bare. Wind also clears most leaves off the patio.",
+  "yard": {
+    "length_ft_west_to_east": 120,
+    "width_ft_north_to_south": 70,
+    "area_sq_ft": 8400,
+    "cell_size_ft": "10 x 10",
+    "cell_count": 84,
+    "rows": "A (north) to G (south)",
+    "columns": "1 (west) to 12 (east)"
+  },
+  "trees": [
+    {
+      "species": "Northern Red Oak",
+      "cell": "C5",
+      "radius": 30,
+      "drop": "late October to early December (holds some leaves into winter)"
+    },
+    {
+      "species": "Sugar Maple",
+      "cell": "B10",
+      "radius": 22,
+      "drop": "mid to late October"
+    },
+    {
+      "species": "River Birch",
+      "cell": "F2",
+      "radius": 14,
+      "drop": "early to mid October"
+    },
+    {
+      "species": "Eastern White Pine",
+      "cell": "F10",
+      "radius": 15,
+      "drop": "year-round needle drop, heaviest in September"
+    }
+  ],
+  "densities_lbs_per_cu_ft": {
+    "Northern Red Oak": {
+      "dry": 2.0,
+      "wet": 5.5
+    },
+    "Sugar Maple": {
+      "dry": 1.8,
+      "wet": 6.0
+    },
+    "River Birch": {
+      "dry": 1.6,
+      "wet": 5.0
+    },
+    "Eastern White Pine": {
+      "dry": 2.5,
+      "wet": 7.0
+    }
+  },
+  "rules": {
+    "cell_volume_cu_ft": "100 sq ft x depth_in / 12",
+    "cubic_yard": "27 cu ft",
+    "bag": "30-gallon paper bag holds 4.0 cu ft loose; safety limit 50 lbs",
+    "shredding": "mulching vacuum reduces volume 10:1",
+    "turf_risk": "depth of 3.0 in or more smothers turf within about 7 days",
+    "compost_capacity_cu_ft": 81,
+    "compost_location": "G12",
+    "patio_cells": [
+      "D1",
+      "D2",
+      "E1",
+      "E2"
+    ]
+  },
+  "zones": [
+    {
+      "zone": 1,
+      "name": "Northwest Lawn",
+      "cells": "A1-C3",
+      "cell_count": 9,
+      "surface": "Kentucky bluegrass turf",
+      "avg_depth_in": 0.72,
+      "volume_cu_ft": 54.1,
+      "volume_cu_yd": 2.0,
+      "dry_lbs": 108.4,
+      "wet_lbs": 298.0,
+      "bags_loose": 14,
+      "bags_shredded": 2,
+      "avg_wet_lbs_per_loose_bag": 21.3
+    },
+    {
+      "zone": 2,
+      "name": "North Oak Canopy",
+      "cells": "A4-C7",
+      "cell_count": 12,
+      "surface": "Kentucky bluegrass turf",
+      "avg_depth_in": 2.77,
+      "volume_cu_ft": 277.0,
+      "volume_cu_yd": 10.26,
+      "dry_lbs": 554.3,
+      "wet_lbs": 1524.0,
+      "bags_loose": 70,
+      "bags_shredded": 7,
+      "avg_wet_lbs_per_loose_bag": 21.8
+    },
+    {
+      "zone": 3,
+      "name": "Northeast Maple Grove",
+      "cells": "A8-C12",
+      "cell_count": 15,
+      "surface": "Turf with cedar mulch beds",
+      "avg_depth_in": 1.92,
+      "volume_cu_ft": 239.4,
+      "volume_cu_yd": 8.87,
+      "dry_lbs": 435.2,
+      "wet_lbs": 1427.2,
+      "bags_loose": 60,
+      "bags_shredded": 6,
+      "avg_wet_lbs_per_loose_bag": 23.8
+    },
+    {
+      "zone": 4,
+      "name": "Southwest Birch Corner & Patio",
+      "cells": "D1-G3",
+      "cell_count": 12,
+      "surface": "Paver stone patio (D1, D2, E1, E2) and turf",
+      "avg_depth_in": 0.92,
+      "volume_cu_ft": 91.7,
+      "volume_cu_yd": 3.4,
+      "dry_lbs": 157.7,
+      "wet_lbs": 472.2,
+      "bags_loose": 23,
+      "bags_shredded": 3,
+      "avg_wet_lbs_per_loose_bag": 20.5
+    },
+    {
+      "zone": 5,
+      "name": "Central Turf & Walkway",
+      "cells": "D4-G8",
+      "cell_count": 20,
+      "surface": "Turf with a pea gravel path along row E",
+      "avg_depth_in": 1.23,
+      "volume_cu_ft": 204.2,
+      "volume_cu_yd": 7.56,
+      "dry_lbs": 408.4,
+      "wet_lbs": 1123.9,
+      "bags_loose": 52,
+      "bags_shredded": 6,
+      "avg_wet_lbs_per_loose_bag": 21.6
+    },
+    {
+      "zone": 6,
+      "name": "South Pine & Perimeter Hedge",
+      "cells": "D9-G11",
+      "cell_count": 12,
+      "surface": "Cedar mulch beds and turf",
+      "avg_depth_in": 0.94,
+      "volume_cu_ft": 93.5,
+      "volume_cu_yd": 3.46,
+      "dry_lbs": 211.0,
+      "wet_lbs": 605.4,
+      "bags_loose": 24,
+      "bags_shredded": 3,
+      "avg_wet_lbs_per_loose_bag": 25.2
+    },
+    {
+      "zone": 7,
+      "name": "East Strip & Compost Area",
+      "cells": "D12-G12",
+      "cell_count": 4,
+      "surface": "Pea gravel staging pad; compost bins in G12",
+      "avg_depth_in": 0.19,
+      "volume_cu_ft": 6.3,
+      "volume_cu_yd": 0.23,
+      "dry_lbs": 12.4,
+      "wet_lbs": 34.9,
+      "bags_loose": 2,
+      "bags_shredded": 1,
+      "avg_wet_lbs_per_loose_bag": 17.4
+    }
+  ],
+  "totals": {
+    "volume_cu_ft": 966.2,
+    "volume_cu_yd": 35.79,
+    "dry_lbs": 1887.4,
+    "wet_lbs": 5485.6,
+    "wet_tons": 2.74,
+    "bags_loose": 245,
+    "shredded_volume_cu_ft": 96.6,
+    "bags_shredded": 28,
+    "compost_absorbs_cu_ft_shredded": 81
+  },
+  "turf_risk_cells": [
+    "B4",
+    "B5",
+    "B6",
+    "B10",
+    "C4",
+    "C5",
+    "C6",
+    "D4",
+    "D5",
+    "D6",
+    "F2"
+  ],
+  "top_cells_by_wet_weight": [
+    {
+      "cell": "C5",
+      "zone": 2,
+      "x_ft": "40-50",
+      "y_ft": "20-30",
+      "depth_in": 5.5,
+      "species_mix": {
+        "Northern Red Oak": 100
+      },
+      "volume_cu_ft": 45.8,
+      "dry_lbs": 91.7,
+      "wet_lbs": 252.1
+    },
+    {
+      "cell": "B10",
+      "zone": 3,
+      "x_ft": "90-100",
+      "y_ft": "10-20",
+      "depth_in": 4.5,
+      "species_mix": {
+        "Sugar Maple": 100
+      },
+      "volume_cu_ft": 37.5,
+      "dry_lbs": 67.5,
+      "wet_lbs": 225.0
+    },
+    {
+      "cell": "B5",
+      "zone": 2,
+      "x_ft": "40-50",
+      "y_ft": "10-20",
+      "depth_in": 3.75,
+      "species_mix": {
+        "Northern Red Oak": 100
+      },
+      "volume_cu_ft": 31.2,
+      "dry_lbs": 62.5,
+      "wet_lbs": 171.9
+    },
+    {
+      "cell": "C4",
+      "zone": 2,
+      "x_ft": "30-40",
+      "y_ft": "20-30",
+      "depth_in": 3.75,
+      "species_mix": {
+        "Northern Red Oak": 100
+      },
+      "volume_cu_ft": 31.2,
+      "dry_lbs": 62.5,
+      "wet_lbs": 171.9
+    },
+    {
+      "cell": "C6",
+      "zone": 2,
+      "x_ft": "50-60",
+      "y_ft": "20-30",
+      "depth_in": 3.75,
+      "species_mix": {
+        "Northern Red Oak": 100
+      },
+      "volume_cu_ft": 31.2,
+      "dry_lbs": 62.5,
+      "wet_lbs": 171.9
+    },
+    {
+      "cell": "D5",
+      "zone": 5,
+      "x_ft": "40-50",
+      "y_ft": "30-40",
+      "depth_in": 3.75,
+      "species_mix": {
+        "Northern Red Oak": 100
+      },
+      "volume_cu_ft": 31.2,
+      "dry_lbs": 62.5,
+      "wet_lbs": 171.9
+    },
+    {
+      "cell": "B4",
+      "zone": 2,
+      "x_ft": "30-40",
+      "y_ft": "10-20",
+      "depth_in": 3.0,
+      "species_mix": {
+        "Northern Red Oak": 100
+      },
+      "volume_cu_ft": 25.0,
+      "dry_lbs": 50.0,
+      "wet_lbs": 137.5
+    },
+    {
+      "cell": "B6",
+      "zone": 2,
+      "x_ft": "50-60",
+      "y_ft": "10-20",
+      "depth_in": 3.0,
+      "species_mix": {
+        "Northern Red Oak": 100
+      },
+      "volume_cu_ft": 25.0,
+      "dry_lbs": 50.0,
+      "wet_lbs": 137.5
+    }
+  ],
+  "cells": [
+    {
+      "cell": "A1",
+      "zone": 1,
+      "x_ft": "0-10",
+      "y_ft": "0-10",
+      "depth_in": 0.0,
+      "species_mix": {
+        "Northern Red Oak": 100
+      },
+      "volume_cu_ft": 0.0,
+      "dry_lbs": 0.0,
+      "wet_lbs": 0.0
+    },
+    {
+      "cell": "A2",
+      "zone": 1,
+      "x_ft": "10-20",
+      "y_ft": "0-10",
+      "depth_in": 0.25,
+      "species_mix": {
+        "Northern Red Oak": 100
+      },
+      "volume_cu_ft": 2.1,
+      "dry_lbs": 4.2,
+      "wet_lbs": 11.5
+    },
+    {
+      "cell": "A3",
+      "zone": 1,
+      "x_ft": "20-30",
+      "y_ft": "0-10",
+      "depth_in": 1.0,
+      "species_mix": {
+        "Northern Red Oak": 100
+      },
+      "volume_cu_ft": 8.3,
+      "dry_lbs": 16.7,
+      "wet_lbs": 45.8
+    },
+    {
+      "cell": "A4",
+      "zone": 2,
+      "x_ft": "30-40",
+      "y_ft": "0-10",
+      "depth_in": 1.75,
+      "species_mix": {
+        "Northern Red Oak": 100
+      },
+      "volume_cu_ft": 14.6,
+      "dry_lbs": 29.2,
+      "wet_lbs": 80.2
+    },
+    {
+      "cell": "A5",
+      "zone": 2,
+      "x_ft": "40-50",
+      "y_ft": "0-10",
+      "depth_in": 2.0,
+      "species_mix": {
+        "Northern Red Oak": 100
+      },
+      "volume_cu_ft": 16.7,
+      "dry_lbs": 33.3,
+      "wet_lbs": 91.7
+    },
+    {
+      "cell": "A6",
+      "zone": 2,
+      "x_ft": "50-60",
+      "y_ft": "0-10",
+      "depth_in": 1.75,
+      "species_mix": {
+        "Northern Red Oak": 100
+      },
+      "volume_cu_ft": 14.6,
+      "dry_lbs": 29.2,
+      "wet_lbs": 80.2
+    },
+    {
+      "cell": "A7",
+      "zone": 2,
+      "x_ft": "60-70",
+      "y_ft": "0-10",
+      "depth_in": 1.0,
+      "species_mix": {
+        "Northern Red Oak": 100
+      },
+      "volume_cu_ft": 8.3,
+      "dry_lbs": 16.7,
+      "wet_lbs": 45.8
+    },
+    {
+      "cell": "A8",
+      "zone": 3,
+      "x_ft": "70-80",
+      "y_ft": "0-10",
+      "depth_in": 1.0,
+      "species_mix": {
+        "Sugar Maple": 68,
+        "Northern Red Oak": 32
+      },
+      "volume_cu_ft": 8.3,
+      "dry_lbs": 15.5,
+      "wet_lbs": 48.7
+    },
+    {
+      "cell": "A9",
+      "zone": 3,
+      "x_ft": "80-90",
+      "y_ft": "0-10",
+      "depth_in": 1.75,
+      "species_mix": {
+        "Sugar Maple": 100
+      },
+      "volume_cu_ft": 14.6,
+      "dry_lbs": 26.2,
+      "wet_lbs": 87.5
+    },
+    {
+      "cell": "A10",
+      "zone": 3,
+      "x_ft": "90-100",
+      "y_ft": "0-10",
+      "depth_in": 2.5,
+      "species_mix": {
+        "Sugar Maple": 100
+      },
+      "volume_cu_ft": 20.8,
+      "dry_lbs": 37.5,
+      "wet_lbs": 125.0
+    },
+    {
+      "cell": "A11",
+      "zone": 3,
+      "x_ft": "100-110",
+      "y_ft": "0-10",
+      "depth_in": 1.75,
+      "species_mix": {
+        "Sugar Maple": 100
+      },
+      "volume_cu_ft": 14.6,
+      "dry_lbs": 26.2,
+      "wet_lbs": 87.5
+    },
+    {
+      "cell": "A12",
+      "zone": 3,
+      "x_ft": "110-120",
+      "y_ft": "0-10",
+      "depth_in": 0.75,
+      "species_mix": {
+        "Sugar Maple": 100
+      },
+      "volume_cu_ft": 6.2,
+      "dry_lbs": 11.2,
+      "wet_lbs": 37.5
+    },
+    {
+      "cell": "B1",
+      "zone": 1,
+      "x_ft": "0-10",
+      "y_ft": "10-20",
+      "depth_in": 0.0,
+      "species_mix": {
+        "Northern Red Oak": 100
+      },
+      "volume_cu_ft": 0.0,
+      "dry_lbs": 0.0,
+      "wet_lbs": 0.0
+    },
+    {
+      "cell": "B2",
+      "zone": 1,
+      "x_ft": "10-20",
+      "y_ft": "10-20",
+      "depth_in": 0.75,
+      "species_mix": {
+        "Northern Red Oak": 100
+      },
+      "volume_cu_ft": 6.2,
+      "dry_lbs": 12.5,
+      "wet_lbs": 34.4
+    },
+    {
+      "cell": "B3",
+      "zone": 1,
+      "x_ft": "20-30",
+      "y_ft": "10-20",
+      "depth_in": 1.75,
+      "species_mix": {
+        "Northern Red Oak": 100
+      },
+      "volume_cu_ft": 14.6,
+      "dry_lbs": 29.2,
+      "wet_lbs": 80.2
+    },
+    {
+      "cell": "B4",
+      "zone": 2,
+      "x_ft": "30-40",
+      "y_ft": "10-20",
+      "depth_in": 3.0,
+      "species_mix": {
+        "Northern Red Oak": 100
+      },
+      "volume_cu_ft": 25.0,
+      "dry_lbs": 50.0,
+      "wet_lbs": 137.5
+    },
+    {
+      "cell": "B5",
+      "zone": 2,
+      "x_ft": "40-50",
+      "y_ft": "10-20",
+      "depth_in": 3.75,
+      "species_mix": {
+        "Northern Red Oak": 100
+      },
+      "volume_cu_ft": 31.2,
+      "dry_lbs": 62.5,
+      "wet_lbs": 171.9
+    },
+    {
+      "cell": "B6",
+      "zone": 2,
+      "x_ft": "50-60",
+      "y_ft": "10-20",
+      "depth_in": 3.0,
+      "species_mix": {
+        "Northern Red Oak": 100
+      },
+      "volume_cu_ft": 25.0,
+      "dry_lbs": 50.0,
+      "wet_lbs": 137.5
+    },
+    {
+      "cell": "B7",
+      "zone": 2,
+      "x_ft": "60-70",
+      "y_ft": "10-20",
+      "depth_in": 1.75,
+      "species_mix": {
+        "Northern Red Oak": 100
+      },
+      "volume_cu_ft": 14.6,
+      "dry_lbs": 29.2,
+      "wet_lbs": 80.2
+    },
+    {
+      "cell": "B8",
+      "zone": 3,
+      "x_ft": "70-80",
+      "y_ft": "10-20",
+      "depth_in": 1.75,
+      "species_mix": {
+        "Sugar Maple": 56,
+        "Northern Red Oak": 44
+      },
+      "volume_cu_ft": 14.6,
+      "dry_lbs": 27.5,
+      "wet_lbs": 84.3
+    },
+    {
+      "cell": "B9",
+      "zone": 3,
+      "x_ft": "80-90",
+      "y_ft": "10-20",
+      "depth_in": 2.5,
+      "species_mix": {
+        "Sugar Maple": 100
+      },
+      "volume_cu_ft": 20.8,
+      "dry_lbs": 37.5,
+      "wet_lbs": 125.0
+    },
+    {
+      "cell": "B10",
+      "zone": 3,
+      "x_ft": "90-100",
+      "y_ft": "10-20",
+      "depth_in": 4.5,
+      "species_mix": {
+        "Sugar Maple": 100
+      },
+      "volume_cu_ft": 37.5,
+      "dry_lbs": 67.5,
+      "wet_lbs": 225.0
+    },
+    {
+      "cell": "B11",
+      "zone": 3,
+      "x_ft": "100-110",
+      "y_ft": "10-20",
+      "depth_in": 2.5,
+      "species_mix": {
+        "Sugar Maple": 100
+      },
+      "volume_cu_ft": 20.8,
+      "dry_lbs": 37.5,
+      "wet_lbs": 125.0
+    },
+    {
+      "cell": "B12",
+      "zone": 3,
+      "x_ft": "110-120",
+      "y_ft": "10-20",
+      "depth_in": 1.0,
+      "species_mix": {
+        "Sugar Maple": 92,
+        "Northern Red Oak": 8
+      },
+      "volume_cu_ft": 8.3,
+      "dry_lbs": 15.1,
+      "wet_lbs": 49.7
+    },
+    {
+      "cell": "C1",
+      "zone": 1,
+      "x_ft": "0-10",
+      "y_ft": "20-30",
+      "depth_in": 0.0,
+      "species_mix": {
+        "Northern Red Oak": 100
+      },
+      "volume_cu_ft": 0.0,
+      "dry_lbs": 0.0,
+      "wet_lbs": 0.0
+    },
+    {
+      "cell": "C2",
+      "zone": 1,
+      "x_ft": "10-20",
+      "y_ft": "20-30",
+      "depth_in": 0.75,
+      "species_mix": {
+        "Northern Red Oak": 100
+      },
+      "volume_cu_ft": 6.2,
+      "dry_lbs": 12.5,
+      "wet_lbs": 34.4
+    },
+    {
+      "cell": "C3",
+      "zone": 1,
+      "x_ft": "20-30",
+      "y_ft": "20-30",
+      "depth_in": 2.0,
+      "species_mix": {
+        "Northern Red Oak": 100
+      },
+      "volume_cu_ft": 16.7,
+      "dry_lbs": 33.3,
+      "wet_lbs": 91.7
+    },
+    {
+      "cell": "C4",
+      "zone": 2,
+      "x_ft": "30-40",
+      "y_ft": "20-30",
+      "depth_in": 3.75,
+      "species_mix": {
+        "Northern Red Oak": 100
+      },
+      "volume_cu_ft": 31.2,
+      "dry_lbs": 62.5,
+      "wet_lbs": 171.9
+    },
+    {
+      "cell": "C5",
+      "zone": 2,
+      "x_ft": "40-50",
+      "y_ft": "20-30",
+      "depth_in": 5.5,
+      "species_mix": {
+        "Northern Red Oak": 100
+      },
+      "volume_cu_ft": 45.8,
+      "dry_lbs": 91.7,
+      "wet_lbs": 252.1
+    },
+    {
+      "cell": "C6",
+      "zone": 2,
+      "x_ft": "50-60",
+      "y_ft": "20-30",
+      "depth_in": 3.75,
+      "species_mix": {
+        "Northern Red Oak": 100
+      },
+      "volume_cu_ft": 31.2,
+      "dry_lbs": 62.5,
+      "wet_lbs": 171.9
+    },
+    {
+      "cell": "C7",
+      "zone": 2,
+      "x_ft": "60-70",
+      "y_ft": "20-30",
+      "depth_in": 2.25,
+      "species_mix": {
+        "Northern Red Oak": 100
+      },
+      "volume_cu_ft": 18.8,
+      "dry_lbs": 37.5,
+      "wet_lbs": 103.1
+    },
+    {
+      "cell": "C8",
+      "zone": 3,
+      "x_ft": "70-80",
+      "y_ft": "20-30",
+      "depth_in": 1.5,
+      "species_mix": {
+        "Northern Red Oak": 59,
+        "Sugar Maple": 41
+      },
+      "volume_cu_ft": 12.5,
+      "dry_lbs": 24.0,
+      "wet_lbs": 71.3
+    },
+    {
+      "cell": "C9",
+      "zone": 3,
+      "x_ft": "80-90",
+      "y_ft": "20-30",
+      "depth_in": 2.0,
+      "species_mix": {
+        "Sugar Maple": 92,
+        "Northern Red Oak": 8
+      },
+      "volume_cu_ft": 16.7,
+      "dry_lbs": 30.3,
+      "wet_lbs": 99.3
+    },
+    {
+      "cell": "C10",
+      "zone": 3,
+      "x_ft": "90-100",
+      "y_ft": "20-30",
+      "depth_in": 2.5,
+      "species_mix": {
+        "Sugar Maple": 100
+      },
+      "volume_cu_ft": 20.8,
+      "dry_lbs": 37.5,
+      "wet_lbs": 125.0
+    },
+    {
+      "cell": "C11",
+      "zone": 3,
+      "x_ft": "100-110",
+      "y_ft": "20-30",
+      "depth_in": 2.0,
+      "species_mix": {
+        "Sugar Maple": 93,
+        "Northern Red Oak": 7
+      },
+      "volume_cu_ft": 16.7,
+      "dry_lbs": 30.2,
+      "wet_lbs": 99.4
+    },
+    {
+      "cell": "C12",
+      "zone": 3,
+      "x_ft": "110-120",
+      "y_ft": "20-30",
+      "depth_in": 0.75,
+      "species_mix": {
+        "Sugar Maple": 83,
+        "Northern Red Oak": 17
+      },
+      "volume_cu_ft": 6.2,
+      "dry_lbs": 11.5,
+      "wet_lbs": 37.0
+    },
+    {
+      "cell": "D1",
+      "zone": 4,
+      "x_ft": "0-10",
+      "y_ft": "30-40",
+      "depth_in": 0.0,
+      "species_mix": {
+        "Northern Red Oak": 100
+      },
+      "volume_cu_ft": 0.0,
+      "dry_lbs": 0.0,
+      "wet_lbs": 0.0
+    },
+    {
+      "cell": "D2",
+      "zone": 4,
+      "x_ft": "10-20",
+      "y_ft": "30-40",
+      "depth_in": 0.0,
+      "species_mix": {
+        "Northern Red Oak": 100
+      },
+      "volume_cu_ft": 0.0,
+      "dry_lbs": 0.0,
+      "wet_lbs": 0.0
+    },
+    {
+      "cell": "D3",
+      "zone": 4,
+      "x_ft": "20-30",
+      "y_ft": "30-40",
+      "depth_in": 1.75,
+      "species_mix": {
+        "Northern Red Oak": 100
+      },
+      "volume_cu_ft": 14.6,
+      "dry_lbs": 29.2,
+      "wet_lbs": 80.2
+    },
+    {
+      "cell": "D4",
+      "zone": 5,
+      "x_ft": "30-40",
+      "y_ft": "30-40",
+      "depth_in": 3.0,
+      "species_mix": {
+        "Northern Red Oak": 100
+      },
+      "volume_cu_ft": 25.0,
+      "dry_lbs": 50.0,
+      "wet_lbs": 137.5
+    },
+    {
+      "cell": "D5",
+      "zone": 5,
+      "x_ft": "40-50",
+      "y_ft": "30-40",
+      "depth_in": 3.75,
+      "species_mix": {
+        "Northern Red Oak": 100
+      },
+      "volume_cu_ft": 31.2,
+      "dry_lbs": 62.5,
+      "wet_lbs": 171.9
+    },
+    {
+      "cell": "D6",
+      "zone": 5,
+      "x_ft": "50-60",
+      "y_ft": "30-40",
+      "depth_in": 3.0,
+      "species_mix": {
+        "Northern Red Oak": 100
+      },
+      "volume_cu_ft": 25.0,
+      "dry_lbs": 50.0,
+      "wet_lbs": 137.5
+    },
+    {
+      "cell": "D7",
+      "zone": 5,
+      "x_ft": "60-70",
+      "y_ft": "30-40",
+      "depth_in": 1.75,
+      "species_mix": {
+        "Northern Red Oak": 100
+      },
+      "volume_cu_ft": 14.6,
+      "dry_lbs": 29.2,
+      "wet_lbs": 80.2
+    },
+    {
+      "cell": "D8",
+      "zone": 5,
+      "x_ft": "70-80",
+      "y_ft": "30-40",
+      "depth_in": 1.0,
+      "species_mix": {
+        "Northern Red Oak": 88,
+        "Sugar Maple": 12
+      },
+      "volume_cu_ft": 8.3,
+      "dry_lbs": 16.5,
+      "wet_lbs": 46.3
+    },
+    {
+      "cell": "D9",
+      "zone": 6,
+      "x_ft": "80-90",
+      "y_ft": "30-40",
+      "depth_in": 0.75,
+      "species_mix": {
+        "Sugar Maple": 81,
+        "Northern Red Oak": 19
+      },
+      "volume_cu_ft": 6.2,
+      "dry_lbs": 11.5,
+      "wet_lbs": 36.9
+    },
+    {
+      "cell": "D10",
+      "zone": 6,
+      "x_ft": "90-100",
+      "y_ft": "30-40",
+      "depth_in": 1.0,
+      "species_mix": {
+        "Sugar Maple": 86,
+        "Northern Red Oak": 14
+      },
+      "volume_cu_ft": 8.3,
+      "dry_lbs": 15.2,
+      "wet_lbs": 49.4
+    },
+    {
+      "cell": "D11",
+      "zone": 6,
+      "x_ft": "100-110",
+      "y_ft": "30-40",
+      "depth_in": 0.75,
+      "species_mix": {
+        "Sugar Maple": 79,
+        "Northern Red Oak": 21
+      },
+      "volume_cu_ft": 6.2,
+      "dry_lbs": 11.5,
+      "wet_lbs": 36.8
+    },
+    {
+      "cell": "D12",
+      "zone": 7,
+      "x_ft": "110-120",
+      "y_ft": "30-40",
+      "depth_in": 0.25,
+      "species_mix": {
+        "Northern Red Oak": 65,
+        "Sugar Maple": 35
+      },
+      "volume_cu_ft": 2.1,
+      "dry_lbs": 4.0,
+      "wet_lbs": 11.8
+    },
+    {
+      "cell": "E1",
+      "zone": 4,
+      "x_ft": "0-10",
+      "y_ft": "40-50",
+      "depth_in": 0.0,
+      "species_mix": {
+        "River Birch": 100
+      },
+      "volume_cu_ft": 0.0,
+      "dry_lbs": 0.0,
+      "wet_lbs": 0.0
+    },
+    {
+      "cell": "E2",
+      "zone": 4,
+      "x_ft": "10-20",
+      "y_ft": "40-50",
+      "depth_in": 0.25,
+      "species_mix": {
+        "River Birch": 76,
+        "Northern Red Oak": 24
+      },
+      "volume_cu_ft": 2.1,
+      "dry_lbs": 3.5,
+      "wet_lbs": 10.7
+    },
+    {
+      "cell": "E3",
+      "zone": 4,
+      "x_ft": "20-30",
+      "y_ft": "40-50",
+      "depth_in": 1.5,
+      "species_mix": {
+        "Northern Red Oak": 71,
+        "River Birch": 29
+      },
+      "volume_cu_ft": 12.5,
+      "dry_lbs": 23.5,
+      "wet_lbs": 66.9
+    },
+    {
+      "cell": "E4",
+      "zone": 5,
+      "x_ft": "30-40",
+      "y_ft": "40-50",
+      "depth_in": 1.75,
+      "species_mix": {
+        "Northern Red Oak": 100
+      },
+      "volume_cu_ft": 14.6,
+      "dry_lbs": 29.2,
+      "wet_lbs": 80.2
+    },
+    {
+      "cell": "E5",
+      "zone": 5,
+      "x_ft": "40-50",
+      "y_ft": "40-50",
+      "depth_in": 2.25,
+      "species_mix": {
+        "Northern Red Oak": 100
+      },
+      "volume_cu_ft": 18.8,
+      "dry_lbs": 37.5,
+      "wet_lbs": 103.1
+    },
+    {
+      "cell": "E6",
+      "zone": 5,
+      "x_ft": "50-60",
+      "y_ft": "40-50",
+      "depth_in": 2.0,
+      "species_mix": {
+        "Northern Red Oak": 100
+      },
+      "volume_cu_ft": 16.7,
+      "dry_lbs": 33.3,
+      "wet_lbs": 91.7
+    },
+    {
+      "cell": "E7",
+      "zone": 5,
+      "x_ft": "60-70",
+      "y_ft": "40-50",
+      "depth_in": 1.25,
+      "species_mix": {
+        "Northern Red Oak": 100
+      },
+      "volume_cu_ft": 10.4,
+      "dry_lbs": 20.8,
+      "wet_lbs": 57.3
+    },
+    {
+      "cell": "E8",
+      "zone": 5,
+      "x_ft": "70-80",
+      "y_ft": "40-50",
+      "depth_in": 0.5,
+      "species_mix": {
+        "Northern Red Oak": 100
+      },
+      "volume_cu_ft": 4.2,
+      "dry_lbs": 8.3,
+      "wet_lbs": 22.9
+    },
+    {
+      "cell": "E9",
+      "zone": 6,
+      "x_ft": "80-90",
+      "y_ft": "40-50",
+      "depth_in": 0.5,
+      "species_mix": {
+        "Eastern White Pine": 67,
+        "Northern Red Oak": 33
+      },
+      "volume_cu_ft": 4.2,
+      "dry_lbs": 9.7,
+      "wet_lbs": 27.1
+    },
+    {
+      "cell": "E10",
+      "zone": 6,
+      "x_ft": "90-100",
+      "y_ft": "40-50",
+      "depth_in": 1.0,
+      "species_mix": {
+        "Eastern White Pine": 79,
+        "Northern Red Oak": 21
+      },
+      "volume_cu_ft": 8.3,
+      "dry_lbs": 19.9,
+      "wet_lbs": 55.7
+    },
+    {
+      "cell": "E11",
+      "zone": 6,
+      "x_ft": "100-110",
+      "y_ft": "40-50",
+      "depth_in": 0.5,
+      "species_mix": {
+        "Eastern White Pine": 62,
+        "Northern Red Oak": 38
+      },
+      "volume_cu_ft": 4.2,
+      "dry_lbs": 9.6,
+      "wet_lbs": 26.8
+    },
+    {
+      "cell": "E12",
+      "zone": 7,
+      "x_ft": "110-120",
+      "y_ft": "40-50",
+      "depth_in": 0.25,
+      "species_mix": {
+        "Northern Red Oak": 100
+      },
+      "volume_cu_ft": 2.1,
+      "dry_lbs": 4.2,
+      "wet_lbs": 11.5
+    },
+    {
+      "cell": "F1",
+      "zone": 4,
+      "x_ft": "0-10",
+      "y_ft": "50-60",
+      "depth_in": 1.0,
+      "species_mix": {
+        "River Birch": 100
+      },
+      "volume_cu_ft": 8.3,
+      "dry_lbs": 13.3,
+      "wet_lbs": 41.7
+    },
+    {
+      "cell": "F2",
+      "zone": 4,
+      "x_ft": "10-20",
+      "y_ft": "50-60",
+      "depth_in": 3.0,
+      "species_mix": {
+        "River Birch": 100
+      },
+      "volume_cu_ft": 25.0,
+      "dry_lbs": 40.0,
+      "wet_lbs": 125.0
+    },
+    {
+      "cell": "F3",
+      "zone": 4,
+      "x_ft": "20-30",
+      "y_ft": "50-60",
+      "depth_in": 1.5,
+      "species_mix": {
+        "River Birch": 74,
+        "Northern Red Oak": 26
+      },
+      "volume_cu_ft": 12.5,
+      "dry_lbs": 21.3,
+      "wet_lbs": 64.1
+    },
+    {
+      "cell": "F4",
+      "zone": 5,
+      "x_ft": "30-40",
+      "y_ft": "50-60",
+      "depth_in": 0.75,
+      "species_mix": {
+        "Northern Red Oak": 100
+      },
+      "volume_cu_ft": 6.2,
+      "dry_lbs": 12.5,
+      "wet_lbs": 34.4
+    },
+    {
+      "cell": "F5",
+      "zone": 5,
+      "x_ft": "40-50",
+      "y_ft": "50-60",
+      "depth_in": 1.0,
+      "species_mix": {
+        "Northern Red Oak": 100
+      },
+      "volume_cu_ft": 8.3,
+      "dry_lbs": 16.7,
+      "wet_lbs": 45.8
+    },
+    {
+      "cell": "F6",
+      "zone": 5,
+      "x_ft": "50-60",
+      "y_ft": "50-60",
+      "depth_in": 0.75,
+      "species_mix": {
+        "Northern Red Oak": 100
+      },
+      "volume_cu_ft": 6.2,
+      "dry_lbs": 12.5,
+      "wet_lbs": 34.4
+    },
+    {
+      "cell": "F7",
+      "zone": 5,
+      "x_ft": "60-70",
+      "y_ft": "50-60",
+      "depth_in": 0.5,
+      "species_mix": {
+        "Northern Red Oak": 100
+      },
+      "volume_cu_ft": 4.2,
+      "dry_lbs": 8.3,
+      "wet_lbs": 22.9
+    },
+    {
+      "cell": "F8",
+      "zone": 5,
+      "x_ft": "70-80",
+      "y_ft": "50-60",
+      "depth_in": 0.25,
+      "species_mix": {
+        "Northern Red Oak": 90,
+        "Eastern White Pine": 10
+      },
+      "volume_cu_ft": 2.1,
+      "dry_lbs": 4.3,
+      "wet_lbs": 11.8
+    },
+    {
+      "cell": "F9",
+      "zone": 6,
+      "x_ft": "80-90",
+      "y_ft": "50-60",
+      "depth_in": 1.0,
+      "species_mix": {
+        "Eastern White Pine": 77,
+        "Northern Red Oak": 23
+      },
+      "volume_cu_ft": 8.3,
+      "dry_lbs": 19.9,
+      "wet_lbs": 55.5
+    },
+    {
+      "cell": "F10",
+      "zone": 6,
+      "x_ft": "90-100",
+      "y_ft": "50-60",
+      "depth_in": 2.25,
+      "species_mix": {
+        "Eastern White Pine": 89,
+        "Northern Red Oak": 11
+      },
+      "volume_cu_ft": 18.8,
+      "dry_lbs": 45.8,
+      "wet_lbs": 128.2
+    },
+    {
+      "cell": "F11",
+      "zone": 6,
+      "x_ft": "100-110",
+      "y_ft": "50-60",
+      "depth_in": 1.0,
+      "species_mix": {
+        "Eastern White Pine": 73,
+        "Northern Red Oak": 27
+      },
+      "volume_cu_ft": 8.3,
+      "dry_lbs": 19.7,
+      "wet_lbs": 55.0
+    },
+    {
+      "cell": "F12",
+      "zone": 7,
+      "x_ft": "110-120",
+      "y_ft": "50-60",
+      "depth_in": 0.25,
+      "species_mix": {
+        "Northern Red Oak": 94,
+        "Eastern White Pine": 6
+      },
+      "volume_cu_ft": 2.1,
+      "dry_lbs": 4.2,
+      "wet_lbs": 11.6
+    },
+    {
+      "cell": "G1",
+      "zone": 4,
+      "x_ft": "0-10",
+      "y_ft": "60-70",
+      "depth_in": 0.5,
+      "species_mix": {
+        "River Birch": 100
+      },
+      "volume_cu_ft": 4.2,
+      "dry_lbs": 6.7,
+      "wet_lbs": 20.8
+    },
+    {
+      "cell": "G2",
+      "zone": 4,
+      "x_ft": "10-20",
+      "y_ft": "60-70",
+      "depth_in": 1.0,
+      "species_mix": {
+        "River Birch": 100
+      },
+      "volume_cu_ft": 8.3,
+      "dry_lbs": 13.3,
+      "wet_lbs": 41.7
+    },
+    {
+      "cell": "G3",
+      "zone": 4,
+      "x_ft": "20-30",
+      "y_ft": "60-70",
+      "depth_in": 0.5,
+      "species_mix": {
+        "River Birch": 85,
+        "Northern Red Oak": 15
+      },
+      "volume_cu_ft": 4.2,
+      "dry_lbs": 6.9,
+      "wet_lbs": 21.1
+    },
+    {
+      "cell": "G4",
+      "zone": 5,
+      "x_ft": "30-40",
+      "y_ft": "60-70",
+      "depth_in": 0.0,
+      "species_mix": {
+        "Northern Red Oak": 100
+      },
+      "volume_cu_ft": 0.0,
+      "dry_lbs": 0.0,
+      "wet_lbs": 0.0
+    },
+    {
+      "cell": "G5",
+      "zone": 5,
+      "x_ft": "40-50",
+      "y_ft": "60-70",
+      "depth_in": 0.25,
+      "species_mix": {
+        "Northern Red Oak": 100
+      },
+      "volume_cu_ft": 2.1,
+      "dry_lbs": 4.2,
+      "wet_lbs": 11.5
+    },
+    {
+      "cell": "G6",
+      "zone": 5,
+      "x_ft": "50-60",
+      "y_ft": "60-70",
+      "depth_in": 0.25,
+      "species_mix": {
+        "Northern Red Oak": 100
+      },
+      "volume_cu_ft": 2.1,
+      "dry_lbs": 4.2,
+      "wet_lbs": 11.5
+    },
+    {
+      "cell": "G7",
+      "zone": 5,
+      "x_ft": "60-70",
+      "y_ft": "60-70",
+      "depth_in": 0.25,
+      "species_mix": {
+        "Northern Red Oak": 100
+      },
+      "volume_cu_ft": 2.1,
+      "dry_lbs": 4.2,
+      "wet_lbs": 11.5
+    },
+    {
+      "cell": "G8",
+      "zone": 5,
+      "x_ft": "70-80",
+      "y_ft": "60-70",
+      "depth_in": 0.25,
+      "species_mix": {
+        "Northern Red Oak": 100
+      },
+      "volume_cu_ft": 2.1,
+      "dry_lbs": 4.2,
+      "wet_lbs": 11.5
+    },
+    {
+      "cell": "G9",
+      "zone": 6,
+      "x_ft": "80-90",
+      "y_ft": "60-70",
+      "depth_in": 0.75,
+      "species_mix": {
+        "Eastern White Pine": 59,
+        "Northern Red Oak": 41
+      },
+      "volume_cu_ft": 6.2,
+      "dry_lbs": 14.3,
+      "wet_lbs": 39.9
+    },
+    {
+      "cell": "G10",
+      "zone": 6,
+      "x_ft": "90-100",
+      "y_ft": "60-70",
+      "depth_in": 1.0,
+      "species_mix": {
+        "Eastern White Pine": 72,
+        "Northern Red Oak": 28
+      },
+      "volume_cu_ft": 8.3,
+      "dry_lbs": 19.7,
+      "wet_lbs": 54.8
+    },
+    {
+      "cell": "G11",
+      "zone": 6,
+      "x_ft": "100-110",
+      "y_ft": "60-70",
+      "depth_in": 0.75,
+      "species_mix": {
+        "Eastern White Pine": 53,
+        "Northern Red Oak": 47
+      },
+      "volume_cu_ft": 6.2,
+      "dry_lbs": 14.2,
+      "wet_lbs": 39.3
+    },
+    {
+      "cell": "G12",
+      "zone": 7,
+      "x_ft": "110-120",
+      "y_ft": "60-70",
+      "depth_in": 0.0,
+      "species_mix": {
+        "Northern Red Oak": 100
+      },
+      "volume_cu_ft": 0.0,
+      "dry_lbs": 0.0,
+      "wet_lbs": 0.0
+    }
+  ]
+}
