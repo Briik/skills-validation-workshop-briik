@@ -21,7 +21,7 @@ Audience: lab participants learning GCP. Optimise every project for **teachabili
 
 - **Python + `uv`** by default. Use another stack only when the capability calls for it, and say why in that project's README.
 - **Google Gen AI SDK** (`google-genai`) for Gemini calls, targeting Vertex AI: `GOOGLE_GENAI_USE_VERTEXAI=true`, `GOOGLE_CLOUD_PROJECT`, `GOOGLE_CLOUD_LOCATION`. Auth via Application Default Credentials (`gcloud auth application-default login`); keep API keys and service-account JSON out of the repo.
-- **ADK** (Agent Development Kit) for agent projects — follow the `google-agents-cli-*` skills for scaffolding, code, eval, and deploy.
+- **ADK** (Agent Development Kit) for agent projects — follow the `google-agents-cli-*` skills for scaffolding, code, eval, and deploy. Before writing or changing ADK code, look up the current API in the latest ADK docs via the `adk-docs-mcp` server (`list_doc_sources`, then `fetch_docs` on the relevant pages); ADK changes fast, so trust these docs over memory.
 - **Model IDs**: confirm the current Gemini model name against Vertex AI docs before writing it, and read it from an env var (`GEMINI_MODEL`) with a sensible default.
 - **`gcloud` first** for provisioning and config, so steps are scriptable and repeatable. Put the commands in the README or a `setup.sh`.
 - **Click-ops hand-off**: when a step belongs in the Console (or the user says they'll do it there), write it as a numbered checklist in the README: the Console path, the exact values to enter, and the `gcloud` command that confirms it worked (e.g. `gcloud services list --enabled`). Then pause for the user to confirm before you depend on that resource.
