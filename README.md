@@ -21,4 +21,4 @@ Copy `.env.example` to `.env` in each project and fill in your values.
 
 | # | Project | Capability |
 |---|---------|------------|
-| — | _none yet_ | |
+| 01 | [Multi-agent workflow](projects/01-multi-agent-workflow/) | ADK graph workflow: routing, research → validate → refine, shared session state, human-in-the-loop |
