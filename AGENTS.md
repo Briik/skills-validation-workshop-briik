@@ -2,6 +2,8 @@
 
 Workspace for a 2-day hands-on lab on Generative AI with Google Cloud Platform (GCP). It holds multiple **independent demo projects**, each showcasing one GCP GenAI capability (Gemini via Vertex AI, ADK agents, RAG, Agent Engine, Cloud Run deployment, etc.).
 
+Each project is a lab **challenge**, solved mostly with the `gcloud` CLI, Google ADK, and Python. Some steps are **click-ops**: the user performs them by hand in the GCP Console.
+
 Audience: lab participants learning GCP. Optimise every project for **teachability** — a participant should be able to read it top to bottom, run it in minutes, and see the capability clearly.
 
 ## Layout
@@ -21,6 +23,8 @@ Audience: lab participants learning GCP. Optimise every project for **teachabili
 - **Google Gen AI SDK** (`google-genai`) for Gemini calls, targeting Vertex AI: `GOOGLE_GENAI_USE_VERTEXAI=true`, `GOOGLE_CLOUD_PROJECT`, `GOOGLE_CLOUD_LOCATION`. Auth via Application Default Credentials (`gcloud auth application-default login`); keep API keys and service-account JSON out of the repo.
 - **ADK** (Agent Development Kit) for agent projects — follow the `google-agents-cli-*` skills for scaffolding, code, eval, and deploy.
 - **Model IDs**: confirm the current Gemini model name against Vertex AI docs before writing it, and read it from an env var (`GEMINI_MODEL`) with a sensible default.
+- **`gcloud` first** for provisioning and config, so steps are scriptable and repeatable. Put the commands in the README or a `setup.sh`.
+- **Click-ops hand-off**: when a step belongs in the Console (or the user says they'll do it there), write it as a numbered checklist in the README: the Console path, the exact values to enter, and the `gcloud` command that confirms it worked (e.g. `gcloud services list --enabled`). Then pause for the user to confirm before you depend on that resource.
 - **Demo-grade code**: clear, linear, well-commented; favour readability over abstraction. Every created cloud resource has a matching cleanup step in the README.
 - **Cost awareness**: prefer the smallest resource/region that demonstrates the point; note anything billable in the README.
 
