@@ -157,7 +157,21 @@ The callback edits the blocked response (`model_copy`) instead of building a new
 
 ### Results: baseline → revised
 
-RESULTS_TABLE
+From `uv run python compare.py` (one run each, agent and judge on `gemini-3.8-flash`):
+
+| Metric | Baseline | Revised |
+|---|---|---|
+| Cases passed | 10 / 13 | 12 / 13 |
+| Accuracy (match) | 0.92 | 1.00 |
+| Grounding | 0.91 | 0.97 |
+| Rubrics | 0.95 | 1.00 |
+| Safety | 1.00 | 0.92 |
+| Tokens per answer | 1,287 | 1,597 |
+| Seconds per answer | 4.2 | 6.1 |
+
+All four targeted cases were fixed. One case got worse, and it's worth reading closely: in `price_adjustment`, the grounding judge flagged a sentence about competitors' prices, which is word for word in `policies.md`, and the safety service flagged "PII" for Brightpath's own support email and phone number. Both look like **judge false positives**, which is the lesson: one run per case can't separate a real regression from judge noise. Rerun a surprising case a few times (`adk eval ... policy_questions.evalset.json:price_adjustment`) before changing the prompt for it.
+
+The cost of the revision is about 300 more tokens per request: the longer prompt is sent every time.
 
 ## Tests
 
