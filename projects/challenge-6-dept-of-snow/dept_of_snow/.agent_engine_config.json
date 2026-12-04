@@ -1,0 +1,5 @@
+{
+  "display_name": "Alaska Dept of Snow — Storm Response",
+  "description": "ADK multi-agent storm response for the fictional Alaska Department of Snow: plow dispatch, road status and public alerts.",
+  "python_version": "3.13"
+}

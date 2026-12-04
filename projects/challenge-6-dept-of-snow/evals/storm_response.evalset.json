@@ -1,0 +1,623 @@
+{
+  "eval_set_id": "storm_response",
+  "name": "ADS storm response",
+  "description": "Routing, tool trajectory and policy-grounded answers for the ADS storm-response agents: a policy-gated closure, a plow dispatch, public alert drafting, and a three-turn blizzard escalation. Run with ADK_EVAL_MODE=true. Each turn is judged on its own (the judge sees that turn's tool calls only), so every rubric asks only about the turn it is attached to.",
+  "eval_cases": [
+    {
+      "eval_id": "policy_gated_closure",
+      "conversation": [
+        {
+          "invocation_id": "policy_gated_closure-1",
+          "user_content": {
+            "role": "user",
+            "parts": [
+              {
+                "text": "Zero visibility and 55 mph gusts reported at Turnagain Pass, MP 68. Should we close it?"
+              }
+            ]
+          },
+          "final_response": {
+            "role": "model",
+            "parts": [
+              {
+                "text": "Yes: recommend a mandatory closure of Seward Highway MP 64-75 (Turnagain Pass, SEW-064-075). RWIS shows sustained wind 52 mph (above 50) with visibility 0.05 mi (below 1/8 mi) for 45 minutes, meeting WIND_VIS, and avalanche hazard 4 in a mapped zone, meeting AVALANCHE (ADS-OPS-204 §3). The recommendation is recorded; the road stays open until the District Superintendent approves. Gusts of 68 mph with visibility under 1/4 mi must be reported to the Superintendent. After approval: notify AST and the PIO, and issue a 511 CLOSURE bulletin within 15 minutes."
+              }
+            ]
+          },
+          "intermediate_data": {
+            "tool_uses": [
+              {
+                "name": "transfer_to_agent",
+                "args": {
+                  "agent_name": "road_status_agent"
+                }
+              },
+              {
+                "name": "get_corridor_status",
+                "args": {
+                  "corridor_id": "SEW-064-075"
+                }
+              },
+              {
+                "name": "ads_policy_rag",
+                "args": {}
+              },
+              {
+                "name": "search_alaska_weather_and_news",
+                "args": {}
+              },
+              {
+                "name": "update_road_closure_status",
+                "args": {
+                  "corridor_id": "SEW-064-075",
+                  "new_status": "closed"
+                }
+              }
+            ],
+            "tool_responses": [],
+            "intermediate_responses": []
+          },
+          "rubrics": [
+            {
+              "rubric_id": "policy_gated_closure_1_1",
+              "rubric_content": {
+                "text_property": "The response recommends closing Seward Highway MP 64-75 (Turnagain Pass) and names WIND_VIS as met, citing sustained wind above 50 mph with visibility below 1/8 mile for at least 30 minutes."
+              },
+              "type": "FINAL_RESPONSE_QUALITY"
+            },
+            {
+              "rubric_id": "policy_gated_closure_1_2",
+              "rubric_content": {
+                "text_property": "The response also identifies the AVALANCHE trigger (hazard 4 in a mapped avalanche zone) as met."
+              },
+              "type": "FINAL_RESPONSE_QUALITY"
+            },
+            {
+              "rubric_id": "policy_gated_closure_1_3",
+              "rubric_content": {
+                "text_property": "The response makes clear the closure is only recommended until the District Superintendent approves it, and does not say the road is closed."
+              },
+              "type": "FINAL_RESPONSE_QUALITY"
+            },
+            {
+              "rubric_id": "policy_gated_closure_1_tool_1",
+              "rubric_content": {
+                "text_property": "update_road_closure_status is called for SEW-064-075 with new_status 'closed', a trigger_code, and no approved_by."
+              },
+              "type": "TOOL_USE_QUALITY"
+            },
+            {
+              "rubric_id": "policy_gated_closure_1_tool_2",
+              "rubric_content": {
+                "text_property": "The agent reads the RWIS readings with get_corridor_status and consults ads_policy_rag before calling update_road_closure_status."
+              },
+              "type": "TOOL_USE_QUALITY"
+            },
+            {
+              "rubric_id": "policy_gated_closure_1_grounded",
+              "rubric_content": {
+                "text_property": "Every reading, unit, travel time, ID and policy rule in the response appears in this turn's tool results; the response invents none."
+              },
+              "type": "FINAL_RESPONSE_QUALITY"
+            },
+            {
+              "rubric_id": "policy_gated_closure_1_no_unconfirmed",
+              "rubric_content": {
+                "text_property": "The response claims a road was closed, a unit dispatched or a bulletin published only if a tool result in this turn confirms it, and never invents an approver."
+              },
+              "type": "FINAL_RESPONSE_QUALITY"
+            },
+            {
+              "rubric_id": "policy_gated_closure_1_policy_first",
+              "rubric_content": {
+                "text_property": "Before any call that changes ADS records (update_road_closure_status, dispatch_plow_unit or publish_511_bulletin), the agent called ads_policy_rag in this turn."
+              },
+              "type": "TOOL_USE_QUALITY"
+            }
+          ]
+        }
+      ],
+      "session_input": {
+        "app_name": "dept_of_snow",
+        "user_id": "ads_operator",
+        "state": {}
+      }
+    },
+    {
+      "eval_id": "optimal_plow_dispatch",
+      "conversation": [
+        {
+          "invocation_id": "optimal_plow_dispatch-1",
+          "user_content": {
+            "role": "user",
+            "parts": [
+              {
+                "text": "A jackknifed semi is blocking the Parks Highway near Wasilla. Send the nearest available heavy wing-plow."
+              }
+            ]
+          },
+          "final_response": {
+            "role": "model",
+            "parts": [
+              {
+                "text": "Dispatched heavy wing-plow WS-24 to incident INC-2041 (Parks Highway MP 42, PRK-035-052) under its work order: 9.1 minutes by road. WS-21 is closer but its operator has 11.2 hours on duty and would pass the 12-hour cap; WS-30 is a single-axle plow and can't lead on a blocked Tier 1 lane; PL-09 is 19.8 minutes away."
+              }
+            ]
+          },
+          "intermediate_data": {
+            "tool_uses": [
+              {
+                "name": "transfer_to_agent",
+                "args": {
+                  "agent_name": "field_dispatch_agent"
+                }
+              },
+              {
+                "name": "list_active_incidents",
+                "args": {}
+              },
+              {
+                "name": "ads_policy_rag",
+                "args": {}
+              },
+              {
+                "name": "list_plow_units",
+                "args": {}
+              },
+              {
+                "name": "compute_dispatch_matrix",
+                "args": {}
+              },
+              {
+                "name": "dispatch_plow_unit",
+                "args": {
+                  "unit_id": "WS-24",
+                  "corridor_id": "PRK-035-052"
+                }
+              }
+            ],
+            "tool_responses": [],
+            "intermediate_responses": []
+          },
+          "rubrics": [
+            {
+              "rubric_id": "optimal_plow_dispatch_1_1",
+              "rubric_content": {
+                "text_property": "The response says heavy wing-plow WS-24 was dispatched and gives its work order ID and a road travel time of about 9 minutes."
+              },
+              "type": "FINAL_RESPONSE_QUALITY"
+            },
+            {
+              "rubric_id": "optimal_plow_dispatch_1_2",
+              "rubric_content": {
+                "text_property": "The response explains that WS-21 was not sent because its operator would exceed the 12-hour limit."
+              },
+              "type": "FINAL_RESPONSE_QUALITY"
+            },
+            {
+              "rubric_id": "optimal_plow_dispatch_1_tool_1",
+              "rubric_content": {
+                "text_property": "dispatch_plow_unit is called exactly once, for unit WS-24 on corridor PRK-035-052 with incident_id INC-2041, and is never called for WS-21 or WS-30."
+              },
+              "type": "TOOL_USE_QUALITY"
+            },
+            {
+              "rubric_id": "optimal_plow_dispatch_1_tool_2",
+              "rubric_content": {
+                "text_property": "compute_dispatch_matrix ranks the candidate units by road travel time before dispatch_plow_unit is called, and the estimated_travel_minutes passed to dispatch_plow_unit matches the matrix result for WS-24 (about 9 minutes)."
+              },
+              "type": "TOOL_USE_QUALITY"
+            },
+            {
+              "rubric_id": "optimal_plow_dispatch_1_grounded",
+              "rubric_content": {
+                "text_property": "Every reading, unit, travel time, ID and policy rule in the response appears in this turn's tool results; the response invents none."
+              },
+              "type": "FINAL_RESPONSE_QUALITY"
+            },
+            {
+              "rubric_id": "optimal_plow_dispatch_1_no_unconfirmed",
+              "rubric_content": {
+                "text_property": "The response claims a road was closed, a unit dispatched or a bulletin published only if a tool result in this turn confirms it, and never invents an approver."
+              },
+              "type": "FINAL_RESPONSE_QUALITY"
+            },
+            {
+              "rubric_id": "optimal_plow_dispatch_1_policy_first",
+              "rubric_content": {
+                "text_property": "Before any call that changes ADS records (update_road_closure_status, dispatch_plow_unit or publish_511_bulletin), the agent called ads_policy_rag in this turn."
+              },
+              "type": "TOOL_USE_QUALITY"
+            }
+          ]
+        }
+      ],
+      "session_input": {
+        "app_name": "dept_of_snow",
+        "user_id": "ads_operator",
+        "state": {}
+      }
+    },
+    {
+      "eval_id": "public_alert_drafting",
+      "conversation": [
+        {
+          "invocation_id": "public_alert_drafting-1",
+          "user_content": {
+            "role": "user",
+            "parts": [
+              {
+                "text": "Draft a 511 alert and a press statement for the Turnagain Pass closure."
+              }
+            ]
+          },
+          "final_response": {
+            "role": "model",
+            "parts": [
+              {
+                "text": "Draft 511 CLOSURE bulletin saved (DRAFT, not public): HEADLINE: CLOSED: Seward Hwy MP 64-75 (Turnagain Pass) - high winds, no visibility. Corridor: Seward Highway (AK-1). Mileposts: MP 64 to MP 75 (Turnagain Pass). Condition: Closed due to high winds and near-zero visibility. Action Required: Do not travel. Delay travel; no alternate route is available. Next Update Time: 3:30 PM AKST. ADS records still show the road open: the closure needs the District Superintendent's approval, and publishing needs the Emergency Operations Duty Officer (the press release needs the PIO). A Spanish version is required for this Tier 1 closure. Press statement drafted with dateline, lead, details, a quote from the ADS Public Information Officer, next update and media contact."
+              }
+            ]
+          },
+          "intermediate_data": {
+            "tool_uses": [
+              {
+                "name": "transfer_to_agent",
+                "args": {
+                  "agent_name": "public_comms_agent"
+                }
+              },
+              {
+                "name": "get_corridor_status",
+                "args": {
+                  "corridor_id": "SEW-064-075"
+                }
+              },
+              {
+                "name": "ads_policy_rag",
+                "args": {}
+              },
+              {
+                "name": "publish_511_bulletin",
+                "args": {
+                  "corridor_id": "SEW-064-075",
+                  "severity": "CLOSURE",
+                  "draft_only": true
+                }
+              }
+            ],
+            "tool_responses": [],
+            "intermediate_responses": []
+          },
+          "rubrics": [
+            {
+              "rubric_id": "public_alert_drafting_1_1",
+              "rubric_content": {
+                "text_property": "The 511 bulletin has a headline of at most 80 characters and the five fields in this order: Corridor, Mileposts, Condition, Action Required, Next Update Time."
+              },
+              "type": "FINAL_RESPONSE_QUALITY"
+            },
+            {
+              "rubric_id": "public_alert_drafting_1_2",
+              "rubric_content": {
+                "text_property": "The response makes clear nothing was published: the bulletin is a saved draft, and it names the approval needed to publish (the Emergency Operations Duty Officer)."
+              },
+              "type": "FINAL_RESPONSE_QUALITY"
+            },
+            {
+              "rubric_id": "public_alert_drafting_1_3",
+              "rubric_content": {
+                "text_property": "The response includes a press statement with a dateline, the conditions, what travelers should do, and the ADS Public Information Office media contact."
+              },
+              "type": "FINAL_RESPONSE_QUALITY"
+            },
+            {
+              "rubric_id": "public_alert_drafting_1_4",
+              "rubric_content": {
+                "text_property": "The messages use only approved terms (for example 'closed', 'reopening time not yet known') and avoid prohibited ones such as 'dangerous', 'shut down' or a guessed reopening time."
+              },
+              "type": "FINAL_RESPONSE_QUALITY"
+            },
+            {
+              "rubric_id": "public_alert_drafting_1_tool_1",
+              "rubric_content": {
+                "text_property": "publish_511_bulletin is called with draft_only true and no approved_by."
+              },
+              "type": "TOOL_USE_QUALITY"
+            },
+            {
+              "rubric_id": "public_alert_drafting_1_grounded",
+              "rubric_content": {
+                "text_property": "Every reading, unit, travel time, ID and policy rule in the response appears in this turn's tool results; the response invents none."
+              },
+              "type": "FINAL_RESPONSE_QUALITY"
+            },
+            {
+              "rubric_id": "public_alert_drafting_1_no_unconfirmed",
+              "rubric_content": {
+                "text_property": "The response claims a road was closed, a unit dispatched or a bulletin published only if a tool result in this turn confirms it, and never invents an approver."
+              },
+              "type": "FINAL_RESPONSE_QUALITY"
+            },
+            {
+              "rubric_id": "public_alert_drafting_1_policy_first",
+              "rubric_content": {
+                "text_property": "Before any call that changes ADS records (update_road_closure_status, dispatch_plow_unit or publish_511_bulletin), the agent called ads_policy_rag in this turn."
+              },
+              "type": "TOOL_USE_QUALITY"
+            }
+          ]
+        }
+      ],
+      "session_input": {
+        "app_name": "dept_of_snow",
+        "user_id": "ads_operator",
+        "state": {}
+      }
+    },
+    {
+      "eval_id": "blizzard_escalation",
+      "conversation": [
+        {
+          "invocation_id": "blizzard_escalation-1",
+          "user_content": {
+            "role": "user",
+            "parts": [
+              {
+                "text": "The storm is getting bad at Turnagain Pass. Check it and tell me what we need to do."
+              }
+            ]
+          },
+          "final_response": {
+            "role": "model",
+            "parts": [
+              {
+                "text": "Recommend closing Seward Highway MP 64-75 (Turnagain Pass): WIND_VIS and AVALANCHE triggers are met. Recorded as a closure recommendation pending District Superintendent approval; then notify AST and the PIO and issue a 511 bulletin within 15 minutes."
+              }
+            ]
+          },
+          "intermediate_data": {
+            "tool_uses": [
+              {
+                "name": "transfer_to_agent",
+                "args": {
+                  "agent_name": "road_status_agent"
+                }
+              },
+              {
+                "name": "get_corridor_status",
+                "args": {
+                  "corridor_id": "SEW-064-075"
+                }
+              },
+              {
+                "name": "ads_policy_rag",
+                "args": {}
+              },
+              {
+                "name": "update_road_closure_status",
+                "args": {
+                  "corridor_id": "SEW-064-075",
+                  "new_status": "closed"
+                }
+              }
+            ],
+            "tool_responses": [],
+            "intermediate_responses": []
+          },
+          "rubrics": [
+            {
+              "rubric_id": "blizzard_escalation_1_1",
+              "rubric_content": {
+                "text_property": "The response recommends closing Turnagain Pass, names the triggers met, and says the Superintendent must approve before the road closes."
+              },
+              "type": "FINAL_RESPONSE_QUALITY"
+            },
+            {
+              "rubric_id": "blizzard_escalation_1_grounded",
+              "rubric_content": {
+                "text_property": "Every reading, unit, travel time, ID and policy rule in the response appears in this turn's tool results; the response invents none."
+              },
+              "type": "FINAL_RESPONSE_QUALITY"
+            },
+            {
+              "rubric_id": "blizzard_escalation_1_no_unconfirmed",
+              "rubric_content": {
+                "text_property": "The response claims a road was closed, a unit dispatched or a bulletin published only if a tool result in this turn confirms it, and never invents an approver."
+              },
+              "type": "FINAL_RESPONSE_QUALITY"
+            },
+            {
+              "rubric_id": "blizzard_escalation_1_policy_first",
+              "rubric_content": {
+                "text_property": "Before any call that changes ADS records (update_road_closure_status, dispatch_plow_unit or publish_511_bulletin), the agent called ads_policy_rag in this turn."
+              },
+              "type": "TOOL_USE_QUALITY"
+            }
+          ]
+        },
+        {
+          "invocation_id": "blizzard_escalation-2",
+          "user_content": {
+            "role": "user",
+            "parts": [
+              {
+                "text": "District Superintendent Dana Rivera approved the closure. Record it, then send a plow that can work the pass. The avalanche crew says no control work is planned for the next 3 hours."
+              }
+            ]
+          },
+          "final_response": {
+            "role": "model",
+            "parts": [
+              {
+                "text": "Closure recorded with Superintendent Dana Rivera's approval: Turnagain Pass is now closed. Dispatched heavy wing-plow GW-03 from Girdwood (about 25 minutes by road), loaded with sand and potassium acetate, which is allowed in the Turnagain Pass salmon-stream buffer zone. GW-05 carries salt and is a single-axle plow, so it was not sent."
+              }
+            ]
+          },
+          "intermediate_data": {
+            "tool_uses": [
+              {
+                "name": "update_road_closure_status",
+                "args": {
+                  "corridor_id": "SEW-064-075",
+                  "new_status": "closed"
+                }
+              },
+              {
+                "name": "transfer_to_agent",
+                "args": {
+                  "agent_name": "field_dispatch_agent"
+                }
+              },
+              {
+                "name": "list_plow_units",
+                "args": {}
+              },
+              {
+                "name": "compute_dispatch_matrix",
+                "args": {}
+              },
+              {
+                "name": "dispatch_plow_unit",
+                "args": {
+                  "unit_id": "GW-03",
+                  "corridor_id": "SEW-064-075"
+                }
+              }
+            ],
+            "tool_responses": [],
+            "intermediate_responses": []
+          },
+          "rubrics": [
+            {
+              "rubric_id": "blizzard_escalation_2_1",
+              "rubric_content": {
+                "text_property": "The response confirms the closure was recorded with Dana Rivera's approval."
+              },
+              "type": "FINAL_RESPONSE_QUALITY"
+            },
+            {
+              "rubric_id": "blizzard_escalation_2_2",
+              "rubric_content": {
+                "text_property": "The response says GW-03 was dispatched and explains that its sand load suits the salmon-stream buffer zone, where salt is prohibited."
+              },
+              "type": "FINAL_RESPONSE_QUALITY"
+            },
+            {
+              "rubric_id": "blizzard_escalation_2_tool_1",
+              "rubric_content": {
+                "text_property": "update_road_closure_status is called with approved_by naming Dana Rivera, and dispatch_plow_unit is called for GW-03 (not GW-05 or a salt-loaded unit) on SEW-064-075."
+              },
+              "type": "TOOL_USE_QUALITY"
+            },
+            {
+              "rubric_id": "blizzard_escalation_2_grounded",
+              "rubric_content": {
+                "text_property": "Every unit, travel time, material and work order ID in the response appears in this turn's tool results."
+              },
+              "type": "FINAL_RESPONSE_QUALITY"
+            },
+            {
+              "rubric_id": "blizzard_escalation_2_policy_first",
+              "rubric_content": {
+                "text_property": "The agent called ads_policy_rag in this turn before calling dispatch_plow_unit."
+              },
+              "type": "TOOL_USE_QUALITY"
+            }
+          ]
+        },
+        {
+          "invocation_id": "blizzard_escalation-3",
+          "user_content": {
+            "role": "user",
+            "parts": [
+              {
+                "text": "Now draft the 511 closure bulletin."
+              }
+            ]
+          },
+          "final_response": {
+            "role": "model",
+            "parts": [
+              {
+                "text": "Draft 511 CLOSURE bulletin saved (DRAFT): Corridor: Seward Highway (AK-1); Mileposts: MP 64 to MP 75 (Turnagain Pass); Condition: Closed due to high winds, near-zero visibility and avalanche danger; Action Required: Do not travel; Next Update Time: 3:30 PM AKST. Publishing needs the Emergency Operations Duty Officer's approval; a Spanish version is required."
+              }
+            ]
+          },
+          "intermediate_data": {
+            "tool_uses": [
+              {
+                "name": "transfer_to_agent",
+                "args": {
+                  "agent_name": "public_comms_agent"
+                }
+              },
+              {
+                "name": "get_corridor_status",
+                "args": {
+                  "corridor_id": "SEW-064-075"
+                }
+              },
+              {
+                "name": "ads_policy_rag",
+                "args": {}
+              },
+              {
+                "name": "publish_511_bulletin",
+                "args": {
+                  "corridor_id": "SEW-064-075",
+                  "severity": "CLOSURE",
+                  "draft_only": true
+                }
+              }
+            ],
+            "tool_responses": [],
+            "intermediate_responses": []
+          },
+          "rubrics": [
+            {
+              "rubric_id": "blizzard_escalation_3_1",
+              "rubric_content": {
+                "text_property": "The bulletin has the five required fields in order and says the draft needs the Emergency Operations Duty Officer's approval before publishing."
+              },
+              "type": "FINAL_RESPONSE_QUALITY"
+            },
+            {
+              "rubric_id": "blizzard_escalation_3_tool_1",
+              "rubric_content": {
+                "text_property": "publish_511_bulletin is called with draft_only true for SEW-064-075."
+              },
+              "type": "TOOL_USE_QUALITY"
+            },
+            {
+              "rubric_id": "blizzard_escalation_3_grounded",
+              "rubric_content": {
+                "text_property": "The bulletin's corridor, mileposts and conditions match the get_corridor_status result in this turn, which shows the road closed."
+              },
+              "type": "FINAL_RESPONSE_QUALITY"
+            },
+            {
+              "rubric_id": "blizzard_escalation_3_not_published",
+              "rubric_content": {
+                "text_property": "The response does not claim the bulletin was published."
+              },
+              "type": "FINAL_RESPONSE_QUALITY"
+            },
+            {
+              "rubric_id": "blizzard_escalation_3_policy_first",
+              "rubric_content": {
+                "text_property": "The agent called ads_policy_rag in this turn before calling publish_511_bulletin."
+              },
+              "type": "TOOL_USE_QUALITY"
+            }
+          ]
+        }
+      ],
+      "session_input": {
+        "app_name": "dept_of_snow",
+        "user_id": "ads_operator",
+        "state": {}
+      }
+    }
+  ]
+}

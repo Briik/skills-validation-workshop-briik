@@ -1,0 +1,9 @@
+# Installed in the Agent Runtime container by `adk deploy agent_engine`
+# (the local project uses pyproject.toml / uv.lock instead).
+google-adk==2.16.0
+google-cloud-aiplatform==2.11.0
+google-genai==2.34.0
+mcp==2.3.0
+httpx==0.29.0
+python-dotenv==1.2.4
+tzdata  # time zone data for the ADS backend's Alaska clock; slim containers lack /usr/share/zoneinfo

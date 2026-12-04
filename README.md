@@ -26,3 +26,4 @@ Copy `.env.example` to `.env` in each project and fill in your values.
 | 3 | [MCP](projects/challenge-3-mcp/) | Root agent routing between a custom Python MCP server (stdio) and a hosted Tarot MCP server (streamable HTTP) |
 | 4 | [Evaluation](projects/challenge-4-evaluation/) | ADK Agent Evaluation: eval set, judge criteria (accuracy, grounding, rubrics, safety), baseline vs revised prompt |
 | 5 | [Deployment](projects/challenge-5-deployment/) | ADK agent with Google Search deployed to Agent Runtime with agents-cli, registered with a Gemini Enterprise app |
+| 6 | [Dept of Snow](projects/challenge-6-dept-of-snow/) | ADK multi-agent storm response: coordinator + 3 specialists, 3 stdio MCP servers (OSRM, stub backend, search), RAG Engine policies, Google Search, ADK evals, Agent Runtime + Gemini Enterprise |

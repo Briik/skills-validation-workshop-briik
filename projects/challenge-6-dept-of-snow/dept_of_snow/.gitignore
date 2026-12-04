@@ -1,0 +1,5 @@
+# adk deploy reads ignore files from this folder when it uploads the agent source.
+# .env is still read for the deployed environment variables, but isn't uploaded as a file.
+.env
+.adk/
+__pycache__/
