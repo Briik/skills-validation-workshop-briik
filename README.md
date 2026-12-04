@@ -24,3 +24,4 @@ Copy `.env.example` to `.env` in each project and fill in your values.
 | 1 | [Workflows](projects/challenge-1-workflows/) | ADK graph workflow: routing, research → validate → refine, shared session state, human-in-the-loop |
 | 2 | [RAG](projects/challenge-2-rag/) | Root agent routing between a Vertex AI Search data store (RAG) and Google Search sub-agents |
 | 3 | [MCP](projects/challenge-3-mcp/) | Root agent routing between a custom Python MCP server (stdio) and a hosted Tarot MCP server (streamable HTTP) |
+| 4 | [Evaluation](projects/challenge-4-evaluation/) | ADK Agent Evaluation: eval set, judge criteria (accuracy, grounding, rubrics, safety), baseline vs revised prompt |

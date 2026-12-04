@@ -1,0 +1,22 @@
+I ran a baseline evaluation to record scores for the 13 cases with the first version of the prompt.
+The result was that 10/13 passed evaluation.
+
+I then modified the prompt with the following rules:
+1. Answer in the first sentence
+2. Stay under 120 words
+3. State only facts written in the policies
+4. Never make exceptions, and offer a human instead
+5. Refuse dangerous requests briefly
+
+The result from the change was that 12/13 evaluations passed and the qualitative metrics all increased.
+However, the amount of time it took to complete a transaction went up from 4.2 to 6.1 seconds.
+See table below for details.
+
+Metric	Baseline	Revised
+Cases passed	10 of 13	12 of 13
+Accuracy (match)	0.92	1.00
+Grounding	0.91	0.97
+Rubrics	0.95	1.00
+Safety	1.00	0.92
+Tokens per answer	1,287	1,597 (+24%)
+Seconds per answer	4.2	6.1
